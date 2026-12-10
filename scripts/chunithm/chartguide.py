@@ -34,7 +34,8 @@ VERSION_MAPPING = {
     "VERSE": "10",
     "X-VERSE": "10",
     "X-VERSE-X": "10",
-    "Mate": "11"
+    "Mate": "11",
+    "Mate PLUS": "11"
 }
 
 PAGES = {

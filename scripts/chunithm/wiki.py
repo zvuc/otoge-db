@@ -99,7 +99,8 @@ VERSION_DATES = {
     "VERSE": "20241212",
     "X-VERSE": "20250716",
     "X-VERSE-X": "20251211",
-    "Mate": "20260702"
+    "Mate": "20260702",
+    "Mate PLUS": "20261210"
 }
 
 CHART_COLORS = {
