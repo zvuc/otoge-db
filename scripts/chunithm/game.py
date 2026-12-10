@@ -1,6 +1,6 @@
 GAME_NAME = "chunithm"
 
-CURRENT_JP_VER = "Mate"
+CURRENT_JP_VER = "Mate PLUS"
 CURRENT_INTL_VER = "X-VERSE-X"
 
 HASH_KEYS = ['image']
