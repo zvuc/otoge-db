@@ -105,7 +105,20 @@ yarn clear-const --chunithm --intl
 Note:
 - `ongeki` has no INTL release currently. `--ongeki --intl` will fail by design.
 
-## 7) Update version mapping in `scripts/{game}/chartguide.py` (CHUNITHM only)
+## 7) Update chart constant data source in `scripts/{game}/const.py` (JP upgrade only)
+
+- File: `scripts/{game}/const.py`
+- **CHUNITHM & ONGEKI (Google Sheets)**:
+  - Check the community X account for the new version's spreadsheet link (usually posted on the version launch day):
+    - CHUNITHM: `https://x.com/RCMF_chunithm`
+    - ONGEKI: `https://x.com/ongeki_level`
+  - Extract the spreadsheet ID from the URL (`https://docs.google.com/spreadsheets/d/<SHEETS_ID>/edit?gid=...`) and update `SHEETS_ID` in `scripts/{game}/const.py`.
+  - Verify that `CUR_VERSION_SHEET` and every tab `gid` in `SHEETS_MAP` still match the tabs in the new spreadsheet (the digits after `gid=`). Usually they remain the same when the sheet is duplicated from the previous version, but always confirm they are intact.
+- **maimai (sgimera)**:
+  - `scripts/maimai/const.py` automatically derives `SGIMERA_URL` from `CURRENT_JP_VER` (`https://sgimera.github.io/mai_RatingAnalyzer/scripts_maimai/maidx_in_lv_{version}__.js`).
+  - Verify that the generated URL matches the published URL on `sgimera.github.io/mai_RatingAnalyzer/` once the new version's inner-level page (e.g. `maidx_inner_level_27_magical.html`) is live, and override `SGIMERA_URL` if the naming convention changes.
+
+## 8) Update version mapping in `scripts/{game}/chartguide.py` (CHUNITHM only)
 
 - File: `scripts/chunithm/chartguide.py`
 - Find `VERSION_MAPPING` dict.
@@ -119,21 +132,21 @@ Example:
 "Mate": "11"
 ```
 
-## 8) Refresh Theme Colors in `{game}.less`
+## 9) Refresh Theme Colors in `{game}.less`
 
 - File: `{game}/src/pug/_{game}_meta.pug` / `{game}/src/less/{game}.less`
 - Pick theme colors from the official website of the new game version.
 - Assign these to theme color variables (`--color-accent-*`) in `{game}/src/less/{game}.less` to match the brand identity.
 - Refactor light and dark mode rules (e.g. form backgrounds, borders, active states, and buttons) to match the new color scheme, keeping them premium and legible in both theme modes.
 
-## 9) Differentiate International Version Regional Style (If applicable)
+## 10) Differentiate International Version Regional Style (If applicable)
 
 - If the International version sits at the previous version while the JP version upgrades:
   - Uncomment the `:root[data-game-region="intl"]` styles override block in the Less stylesheet.
   - Define the legacy variable groups (e.g. `.variables-legacy-common()`, `.variables-legacy-light()`, `.variables-legacy-dark()`) using the previous version's color scheme.
   - This ensures users see the previous theme on the INTL region page and the new theme on the JP region page.
 
-## 10) Separate Code and Data Commits
+## 11) Separate Code and Data Commits
 
 - Staging and committing changes should always split code changes from generated JSON database files:
   1. Stage and commit code/style changes first (commit prefix: `feat({game}): ...` or `fix({game}): ...`).
@@ -147,5 +160,6 @@ rg -n "game_version_display|game_version_display_intl" {game}/src/pug/_{game}_me
 rg -n "version_list|MAGiCAL" {game}/src/js/{game}.table-config.js
 rg -n "VERSION_DATES|<NEW_CHUNITHM_VERSION_NAME>" scripts/chunithm/wiki.py
 rg -n "VERSION_MAPPING" scripts/chunithm/chartguide.py
+rg -n "SHEETS_ID|CUR_VERSION_SHEET|SGIMERA_URL" scripts/{game}/const.py
 ls -la {game}/data/music-ex-*-final.json
 ```
