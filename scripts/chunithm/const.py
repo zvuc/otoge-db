@@ -9,7 +9,7 @@ from shared.common_func import *
 from chunithm.paths import *
 from datetime import datetime
 
-SHEETS_ID = '1XK3_hjMlJk1YXLMRbSNAnZdVrGh986Qp5X0rXc2qSHQ'
+SHEETS_ID = '1ILP-I4ZwQXy6HFRyAMckwX3QB5jOU7QbrBwANlHAGuk'
 SHEETS_BASE_URL = f'https://docs.google.com/spreadsheets/d/{SHEETS_ID}/export?format=csv&id={SHEETS_ID}&gid='
 
 CHARTS = [
