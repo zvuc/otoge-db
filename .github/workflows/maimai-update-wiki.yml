@@ -47,7 +47,7 @@ jobs:
         run: |
           git fetch origin
 
-          OPEN_BRANCHES=$(gh pr list --state open --base main --json headRefName --jq '.[].headRefName' | grep -E '^maimai/update-[0-9]{8}$' || true)
+          OPEN_BRANCHES=$(gh pr list --state open --base main --json headRefName,isCrossRepository --jq '.[] | select(.isCrossRepository == false) | .headRefName' | grep -E '^maimai/update-[0-9]{8}$' || true)
 
           if [ -z "$OPEN_BRANCHES" ]; then
             echo "No active maimai update PRs found. Nothing to enrich."
