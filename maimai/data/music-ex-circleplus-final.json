@@ -8547,7 +8547,8 @@
     "intl": "1",
     "date_added": "20130711",
     "date_updated": "20260805",
-    "date_intl_added": "20130711"
+    "date_intl_added": "20130711",
+    "date_intl_updated": "20261211"
   },
   {
     "sort": "470",
@@ -76625,9 +76626,9 @@
     "kanji": "音",
     "comment": "～音取りほぼMAXバージョン～",
     "wiki_url": "",
-    "intl": "0",
+    "intl": "1",
     "date_added": "20260731",
-    "date_intl_added": "000000"
+    "date_intl_added": "20261211"
   },
   {
     "sort": "7",
@@ -76674,9 +76675,9 @@
     "dx_lev_mas_notes_break": "",
     "dx_lev_mas_designer": "",
     "wiki_url": "",
-    "intl": "0",
+    "intl": "1",
     "date_added": "20260804",
-    "date_intl_added": "000000",
+    "date_intl_added": "20261211",
     "date": "NEW"
   },
   {
@@ -76707,9 +76708,9 @@
     "kanji": "僕",
     "comment": "コインを入れてランラン楽しいド派手なリズムゲーム 麻衣摩維DX",
     "wiki_url": "",
-    "intl": "0",
+    "intl": "1",
     "date_added": "20260731",
-    "date_intl_added": "000000"
+    "date_intl_added": "20261211"
   },
   {
     "sort": "1008",
