@@ -377,13 +377,21 @@ def _parse_wikiwiki(song, wiki, url, total_diffs, header_printed):
                         formatted_date = '{:04d}{:02d}{:02d}'.format(int(date_num_parts[0]), int(date_num_parts[1]), int(date_num_parts[2]))
 
             if not formatted_date == '':
-                diff_count = [0]
-                update_song_key(song, 'date_added', formatted_date, diff_count=diff_count, overwrite=True)
-                update_song_key(song, 'version', _guess_version(formatted_date), diff_count=diff_count, overwrite=True)
+                existing_date = song.get('date_added', '')
+                should_update_date = (
+                    not existing_date
+                    or not str(existing_date).isdigit()
+                    or int(formatted_date) < int(existing_date)
+                    or game.ARGS.overwrite
+                )
+                if should_update_date:
+                    diff_count = [0]
+                    update_song_key(song, 'date_added', formatted_date, diff_count=diff_count, overwrite=True)
+                    update_song_key(song, 'version', _guess_version(formatted_date), diff_count=diff_count, overwrite=True)
 
-                if diff_count[0] > 0:
-                    lazy_print_song_header(f"{song['id']} {song['title']}", header_printed, log=True)
-                    print_message("Added date and version", bcolors.OKGREEN, log=True)
+                    if diff_count[0] > 0:
+                        lazy_print_song_header(f"{song['id']} {song['title']}", header_printed, log=True)
+                        print_message("Added date and version", bcolors.OKGREEN, log=True)
             else:
                 # fail
                 lazy_print_song_header(f"{song['id']} {song['title']}", header_printed, log=True, is_verbose=True)

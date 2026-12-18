@@ -68,6 +68,14 @@ def renew_music_ex_data(added_songs, updated_songs, unchanged_songs, removed_son
         with open(LOCAL_MUSIC_EX_JSON_PATH, 'w', encoding='utf-8') as f:
             json.dump(local_music_ex_data, f)
 
+    try:
+        with open(LOCAL_MUSIC_EX_DELETED_JSON_PATH, 'r', encoding='utf-8') as f:
+            local_music_ex_deleted_data = json.load(f)
+    except FileNotFoundError:
+        local_music_ex_deleted_data = []
+
+    deleted_data_modified = False
+
     if game.ARGS.markdown:
         print_message(f"Newly added songs", 'H3')
         print_message(f"|Jacket|Song|")
@@ -78,17 +86,35 @@ def renew_music_ex_data(added_songs, updated_songs, unchanged_songs, removed_son
         song_diffs = [0]
         song_hash = generate_hash_from_keys(song)
         _download_song_jacket(song, song_diffs)
-        _add_song_data_to_ex_data(song, local_music_ex_data)
+
+        # Check if this song was previously archived in music-ex-deleted.json (e.g. seasonal/April Fools revival)
+        deleted_matches = [d for d in local_music_ex_deleted_data if d.get('id') == song.get('id')]
+        if deleted_matches:
+            deleted_matches.sort(key=lambda d: int(d.get('date_added') or '99999999'))
+            restored_song = copy.deepcopy(deleted_matches[0])
+            restored_song.pop('deleted_date', None)
+            for key, value in song.items():
+                restored_song[key] = value
+            local_music_ex_data.append(restored_song)
+            local_music_ex_deleted_data.remove(deleted_matches[0])
+            deleted_data_modified = True
+            song_for_log = restored_song
+        else:
+            _add_song_data_to_ex_data(song, local_music_ex_data)
+            song_for_log = song
 
         if game.ARGS.markdown:
-            datestamp = song.get('date_added') or datetime.now().strftime('%Y%m%d')
+            datestamp = song_for_log.get('date_added') or datetime.now().strftime('%Y%m%d')
             branch_name = os.getenv('BRANCH_NAME') or os.getenv('GITHUB_HEAD_REF') or f"chunithm/update-{datestamp}"
-            print_message(f"|<img src=\"https://github.com/zvuc/otoge-db/blob/{branch_name}/chunithm/jacket/{song['image']}?raw=true\" width=\"120\">|**{song['title']}**<br>{song['artist']}|")
+            print_message(f"|<img src=\"https://github.com/zvuc/otoge-db/blob/{branch_name}/chunithm/jacket/{song_for_log['image']}?raw=true\" width=\"120\">|**{song_for_log['title']}**<br>{song_for_log['artist']}|")
         else:
-            lazy_print_song_header(f"{song['title']}", song_diffs, log=True)
-            print_message(f"- New song added", bcolors.OKGREEN)
+            lazy_print_song_header(f"{song_for_log['title']}", song_diffs, log=True)
+            if deleted_matches:
+                print_message(f"- Restored song (version: {song_for_log.get('version')}, date_added: {song_for_log.get('date_added')})", bcolors.OKGREEN)
+            else:
+                print_message(f"- New song added", bcolors.OKGREEN)
 
-        _record_diffs(song, song_hash, 'new')
+        _record_diffs(song_for_log, song_hash, 'new')
 
 
     if game.ARGS.markdown:
@@ -186,15 +212,7 @@ def renew_music_ex_data(added_songs, updated_songs, unchanged_songs, removed_son
                     del dest_ex_song[key]
 
     if len(removed_songs) != 0:
-        try:
-            with open(LOCAL_MUSIC_EX_DELETED_JSON_PATH, 'r', encoding='utf-8') as f:
-                local_music_ex_deleted_data = json.load(f)
-        except FileNotFoundError:
-            # If the file doesn't exist, create it
-            local_music_ex_deleted_data = []
-            with open(LOCAL_MUSIC_EX_DELETED_JSON_PATH, 'w', encoding='utf-8') as f:
-                json.dump(local_music_ex_deleted_data, f)
-
+        deleted_data_modified = True
         if game.ARGS.markdown:
             print_message(f"Removed Songs", 'H3')
 
@@ -217,6 +235,7 @@ def renew_music_ex_data(added_songs, updated_songs, unchanged_songs, removed_son
                     lazy_print_song_header(f"{song['title']}", song_diffs, log=True)
                     print_message(f"- Removed song (WE)[{song['we_kanji']}]", bcolors.OKBLUE)
 
+    if deleted_data_modified:
         sort_and_save_json(local_music_ex_deleted_data, LOCAL_MUSIC_EX_DELETED_JSON_PATH)
 
     sort_and_save_json(local_music_ex_data, LOCAL_MUSIC_EX_JSON_PATH)
