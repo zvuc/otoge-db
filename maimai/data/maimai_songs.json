@@ -6380,20 +6380,6 @@
     "version": "19002"
   },
   {
-    "artist": "Mitchie M",
-    "catcode": "niconico＆ボーカロイド",
-    "image_url": "3441d9d72badccd7.png",
-    "release": "000000",
-    "lev_bas": "4",
-    "lev_adv": "8",
-    "lev_exp": "11",
-    "lev_mas": "12",
-    "sort": "478",
-    "title": "好き！雪！本気マジック",
-    "title_kana": "スキユキマシマシツク",
-    "version": "19002"
-  },
-  {
     "artist": "n-buna × Orangestar",
     "catcode": "niconico＆ボーカロイド",
     "image_url": "f83daefdc8e0794c.png",
@@ -6476,20 +6462,6 @@
     "title": "もうみんなしねばいいのに",
     "title_kana": "モウミンナシネハイイノニ",
     "version": "19004"
-  },
-  {
-    "artist": "ササノマリイ",
-    "catcode": "niconico＆ボーカロイド",
-    "image_url": "5f3e8e0ffeaf0312.png",
-    "release": "000000",
-    "lev_bas": "5",
-    "lev_adv": "7+",
-    "lev_exp": "10+",
-    "lev_mas": "13",
-    "sort": "539",
-    "title": "共感覚おばけ",
-    "title_kana": "キヨウカンカクオハケ",
-    "version": "19006"
   },
   {
     "artist": "sasakure.UK",
@@ -10688,20 +10660,6 @@
     "version": "21005"
   },
   {
-    "artist": "Giga / Vivid BAD SQUAD × 鏡音リン・レン「プロジェクトセカイ カラフルステージ！ feat. 初音ミク」",
-    "catcode": "niconico＆ボーカロイド",
-    "dx_lev_bas": "4",
-    "dx_lev_adv": "6",
-    "dx_lev_exp": "10",
-    "dx_lev_mas": "13",
-    "image_url": "f84641830aac8678.png",
-    "release": "000000",
-    "sort": "169",
-    "title": "劣等上等",
-    "title_kana": "レツトウシヨウトウ",
-    "version": "21009"
-  },
-  {
     "artist": "Orangestar feat.IA",
     "catcode": "niconico＆ボーカロイド",
     "dx_lev_bas": "4",
@@ -10938,20 +10896,6 @@
     "title": "felys -final remix-",
     "title_kana": "FELYSFINALREMIX",
     "version": "21000"
-  },
-  {
-    "artist": "ササノマリイ / 25時、ナイトコードで。 × 初音ミク「プロジェクトセカイ カラフルステージ！ feat. 初音ミク」",
-    "catcode": "niconico＆ボーカロイド",
-    "dx_lev_bas": "2",
-    "dx_lev_adv": "5",
-    "dx_lev_exp": "9",
-    "dx_lev_mas": "12+",
-    "image_url": "49cc18d720e1c23d.png",
-    "release": "000000",
-    "sort": "173",
-    "title": "自傷無色",
-    "title_kana": "シシヨウムシヨク",
-    "version": "21009"
   },
   {
     "artist": "CielArc",
@@ -11474,20 +11418,6 @@
     "title": "キラメキ居残り大戦争",
     "title_kana": "キラメキイノコリタイセンソウ",
     "version": "21509"
-  },
-  {
-    "artist": "ぬゆり",
-    "catcode": "niconico＆ボーカロイド",
-    "dx_lev_bas": "2",
-    "dx_lev_adv": "7",
-    "dx_lev_exp": "9+",
-    "dx_lev_mas": "13",
-    "image_url": "1ef2747493f2d184.png",
-    "release": "000000",
-    "sort": "340",
-    "title": "ディカディズム",
-    "title_kana": "テイカテイスム",
-    "version": "21511"
   },
   {
     "artist": "ナユタン星人",
@@ -21391,6 +21321,69 @@
     "version": "27000"
   },
   {
+    "artist": "STEAKA feat.山田じぇみ子",
+    "catcode": "オンゲキ＆CHUNITHM",
+    "date": "NEW",
+    "dx_lev_bas": "3",
+    "dx_lev_adv": "6",
+    "dx_lev_exp": "11",
+    "dx_lev_mas": "13+",
+    "image_url": "359a8a2c0d28bbd5.png",
+    "release": "261210",
+    "sort": "1449",
+    "title": "メッちゅう殴打",
+    "title_kana": "メツチユウオウタ",
+    "version": "27008"
+  },
+  {
+    "artist": "K-forest vs. Reku Mochizuki",
+    "catcode": "オンゲキ＆CHUNITHM",
+    "date": "NEW",
+    "dx_lev_bas": "4",
+    "dx_lev_adv": "8",
+    "dx_lev_exp": "11+",
+    "dx_lev_mas": "13+",
+    "image_url": "308b1d82aec07df8.png",
+    "key": "○",
+    "release": "261210",
+    "sort": "1451",
+    "title": "Elusive Enforcer",
+    "title_kana": "ELUSIVEENFORCER",
+    "version": "27008"
+  },
+  {
+    "artist": "DJ Raisei vs. Setca. feat.nayuta",
+    "catcode": "オンゲキ＆CHUNITHM",
+    "date": "NEW",
+    "dx_lev_bas": "5",
+    "dx_lev_adv": "8+",
+    "dx_lev_exp": "12",
+    "dx_lev_mas": "14",
+    "image_url": "0dc0527bbe7a310c.png",
+    "key": "○",
+    "release": "261210",
+    "sort": "1452",
+    "title": "うたかたのせかいで",
+    "title_kana": "ウタカタノセカイテ",
+    "version": "27008"
+  },
+  {
+    "artist": "森羅万象",
+    "catcode": "オンゲキ＆CHUNITHM",
+    "date": "NEW",
+    "dx_lev_bas": "4",
+    "dx_lev_adv": "7",
+    "dx_lev_exp": "11+",
+    "dx_lev_mas": "13+",
+    "image_url": "bdcf1920bf11dd67.png",
+    "key": "○",
+    "release": "261210",
+    "sort": "1450",
+    "title": "ガチ恋ラビリンス",
+    "title_kana": "カチコイラヒリンス",
+    "version": "27008"
+  },
+  {
     "artist": "Mega Shinnosuke",
     "catcode": "POPS＆アニメ",
     "dx_lev_bas": "2",
@@ -21725,7 +21718,6 @@
     "dx_lev_exp": "11",
     "dx_lev_mas": "13+",
     "image_url": "3d407fffa828cb4b.png",
-    "key": "○",
     "release": "261002",
     "sort": "719",
     "title": "Crossfire",
@@ -21740,7 +21732,6 @@
     "dx_lev_exp": "12",
     "dx_lev_mas": "14",
     "image_url": "da7a8cbb420a1a22.png",
-    "key": "○",
     "release": "261002",
     "sort": "720",
     "title": "RE!NCARN4T10N",
@@ -21750,7 +21741,6 @@
   {
     "artist": "DECO*27",
     "catcode": "niconico＆ボーカロイド",
-    "date": "NEW",
     "dx_lev_bas": "4",
     "dx_lev_adv": "7+",
     "dx_lev_exp": "10+",
@@ -21765,7 +21755,6 @@
   {
     "artist": "DECO*27",
     "catcode": "niconico＆ボーカロイド",
-    "date": "NEW",
     "dx_lev_bas": "2",
     "dx_lev_adv": "6",
     "dx_lev_exp": "9+",
@@ -21780,7 +21769,6 @@
   {
     "artist": "山本",
     "catcode": "niconico＆ボーカロイド",
-    "date": "NEW",
     "dx_lev_bas": "2",
     "dx_lev_adv": "6",
     "dx_lev_exp": "10",
@@ -21795,7 +21783,6 @@
   {
     "artist": "かてらざわ",
     "catcode": "niconico＆ボーカロイド",
-    "date": "NEW",
     "dx_lev_bas": "2",
     "dx_lev_adv": "7",
     "dx_lev_exp": "10+",
