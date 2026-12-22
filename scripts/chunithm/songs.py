@@ -90,13 +90,19 @@ def renew_music_ex_data(added_songs, updated_songs, unchanged_songs, removed_son
         # Check if this song was previously archived in music-ex-deleted.json (e.g. seasonal/April Fools revival)
         deleted_matches = [d for d in local_music_ex_deleted_data if d.get('id') == song.get('id')]
         if deleted_matches:
-            deleted_matches.sort(key=lambda d: int(d.get('date_added') or '99999999'))
+            deleted_matches.sort(
+                key=lambda d: int(d['date_added']) if str(d.get('date_added', '')).isdigit() else 99999999
+            )
             restored_song = copy.deepcopy(deleted_matches[0])
             restored_song.pop('deleted_date', None)
             for key, value in song.items():
                 restored_song[key] = value
+            if restored_song.get('lev_ult'):
+                for key in ('lev_ult_i', 'lev_ult_notes', 'lev_ult_notes_tap', 'lev_ult_notes_hold', 'lev_ult_notes_slide', 'lev_ult_notes_air', 'lev_ult_notes_flick', 'lev_ult_designer', 'lev_ult_chart_link'):
+                    restored_song.setdefault(key, "")
             local_music_ex_data.append(restored_song)
-            local_music_ex_deleted_data.remove(deleted_matches[0])
+            for match in deleted_matches:
+                local_music_ex_deleted_data.remove(match)
             deleted_data_modified = True
             song_for_log = restored_song
         else:
@@ -104,7 +110,7 @@ def renew_music_ex_data(added_songs, updated_songs, unchanged_songs, removed_son
             song_for_log = song
 
         if game.ARGS.markdown:
-            datestamp = song_for_log.get('date_added') or datetime.now().strftime('%Y%m%d')
+            datestamp = (None if deleted_matches else song_for_log.get('date_added')) or datetime.now().strftime('%Y%m%d')
             branch_name = os.getenv('BRANCH_NAME') or os.getenv('GITHUB_HEAD_REF') or f"chunithm/update-{datestamp}"
             print_message(f"|<img src=\"https://github.com/zvuc/otoge-db/blob/{branch_name}/chunithm/jacket/{song_for_log['image']}?raw=true\" width=\"120\">|**{song_for_log['title']}**<br>{song_for_log['artist']}|")
         else:

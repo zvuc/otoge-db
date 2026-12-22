@@ -384,14 +384,16 @@ def _parse_wikiwiki(song, wiki, url, total_diffs, header_printed):
                     or int(formatted_date) < int(existing_date)
                     or game.ARGS.overwrite
                 )
+                diff_count = [0]
                 if should_update_date:
-                    diff_count = [0]
                     update_song_key(song, 'date_added', formatted_date, diff_count=diff_count, overwrite=True)
                     update_song_key(song, 'version', _guess_version(formatted_date), diff_count=diff_count, overwrite=True)
+                elif not song.get('version'):
+                    update_song_key(song, 'version', _guess_version(existing_date), diff_count=diff_count)
 
-                    if diff_count[0] > 0:
-                        lazy_print_song_header(f"{song['id']} {song['title']}", header_printed, log=True)
-                        print_message("Added date and version", bcolors.OKGREEN, log=True)
+                if diff_count[0] > 0:
+                    lazy_print_song_header(f"{song['id']} {song['title']}", header_printed, log=True)
+                    print_message("Added date and version", bcolors.OKGREEN, log=True)
             else:
                 # fail
                 lazy_print_song_header(f"{song['id']} {song['title']}", header_printed, log=True, is_verbose=True)
