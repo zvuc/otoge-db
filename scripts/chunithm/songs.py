@@ -16,7 +16,8 @@ def load_new_song_data():
 
     old_local_music_data = copy.deepcopy(local_music_data)
 
-    server_music_data = requests.get(SERVER_MUSIC_DATA_URL).json()
+    server_music_data = requests.get(SERVER_MUSIC_DATA_URL, timeout=30).json()
+    validate_server_music_data(local_music_data, server_music_data, max_id_filter=lambda s: int(s['id']) < 8000)
     server_music_map = json_to_hash_value_map(server_music_data)
 
     added_songs = []

@@ -156,6 +156,53 @@ def parse_date(date_str, release_str):
         # If parsing fails, return None or handle as needed
         return None
 
+def validate_server_music_data(local_music_data, server_music_data, *, date_key=None, date_format='%Y%m%d', max_id_filter=None):
+    """Guard against stale/rolled-back or empty server music.json responses."""
+    if not isinstance(server_music_data, list) or len(server_music_data) == 0:
+        raise RuntimeError("Rollback guard triggered: server music data is empty or invalid.")
+
+    if getattr(getattr(game, 'ARGS', None), 'allow_rollback', False):
+        return
+
+    if date_key:
+        def _max_date(songs):
+            dates = []
+            for song in songs:
+                raw = song.get(date_key, '')
+                if raw:
+                    try:
+                        dates.append(datetime.strptime(str(raw), date_format).date())
+                    except ValueError:
+                        continue
+            return max(dates) if dates else None
+
+        local_max_date = _max_date(local_music_data)
+        server_max_date = _max_date(server_music_data)
+        if local_max_date and server_max_date and server_max_date < local_max_date:
+            raise RuntimeError(
+                f"Rollback guard triggered: server latest {date_key} ({server_max_date.strftime('%Y%m%d')}) "
+                f"is older than local latest {date_key} ({local_max_date.strftime('%Y%m%d')}). "
+                f"Re-run with --allow_rollback to override."
+            )
+
+    if max_id_filter is not None:
+        def _max_id(songs):
+            ids = []
+            for song in songs:
+                raw_id = song.get('id', '')
+                if str(raw_id).isdigit() and max_id_filter(song):
+                    ids.append(int(raw_id))
+            return max(ids) if ids else None
+
+        local_max_id = _max_id(local_music_data)
+        server_max_id = _max_id(server_music_data)
+        if local_max_id is not None and server_max_id is not None and server_max_id < local_max_id:
+            raise RuntimeError(
+                f"Rollback guard triggered: server max song id ({server_max_id}) "
+                f"is lower than local max song id ({local_max_id}). "
+                f"Re-run with --allow_rollback to override."
+            )
+
 def get_last_date(region, local_music_data):
     if region == 'jp':
         all_dates = [parse_date(x.get('date_added', ''), x.get('release', '')) for x in local_music_data if x.get('date_added') or x.get('release')]

@@ -58,7 +58,7 @@ jobs:
             echo "No changes found. Skipping."
           else
             echo "has_diffs=true" >> "$GITHUB_OUTPUT"
-            DATESTAMP=$(cat ongeki/data/music-ex.json | jq -r '.[-1].date_added // empty')
+            DATESTAMP=$(cat ongeki/data/music-ex.json | jq -r '[.[].date_added | select(. != null and . != "")] | max // empty')
             if [ -z "$DATESTAMP" ] || [ "$DATESTAMP" = "null" ]; then
               DATESTAMP=$(date '+%Y%m%d')
             fi

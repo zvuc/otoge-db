@@ -19,5 +19,10 @@ def main():
     # renew_lastupdated(GAME_MODULE.paths.LOCAL_MUSIC_EX_JSON_PATH, GAME_MODULE.paths.LOCAL_NAMUWIKI_EXPORT_PATH)
 
 if __name__ == "__main__":
-    set_args_and_game_module()
+    set_args_and_game_module({
+        '--allow_rollback': {
+            'action': 'store_true',
+            'help': 'Bypass rollback guard when server data appears older than local data'
+        }
+    })
     main()
