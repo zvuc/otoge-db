@@ -21293,6 +21293,36 @@
     "version": "27005"
   },
   {
+    "artist": "K-forest remixed by Reku Mochizuki",
+    "catcode": "maimai",
+    "dx_lev_bas": "4",
+    "dx_lev_adv": "8",
+    "dx_lev_exp": "12",
+    "dx_lev_mas": "14",
+    "image_url": "de9073c8be8d2f71.png",
+    "key": "○",
+    "release": "261210",
+    "sort": "1038",
+    "title": "Lunatic Vibes (Reku Mochizuki Remix)",
+    "title_kana": "LUNATICVIBESREKUMOCHIZUKIREMIX",
+    "version": "27008"
+  },
+  {
+    "artist": "Reku Mochizuki remixed by K-forest",
+    "catcode": "maimai",
+    "dx_lev_bas": "4",
+    "dx_lev_adv": "8",
+    "dx_lev_exp": "11+",
+    "dx_lev_mas": "14",
+    "image_url": "70807d6ca6dc07f3.png",
+    "key": "○",
+    "release": "261210",
+    "sort": "1039",
+    "title": "Colorfull:Encounter (K-forest Remix)",
+    "title_kana": "COLORFULLENCOUNTERKFORESTREMIX",
+    "version": "27008"
+  },
+  {
     "artist": "USAO feat.光吉猛修",
     "catcode": "オンゲキ＆CHUNITHM",
     "dx_lev_bas": "5",
@@ -21323,7 +21353,6 @@
   {
     "artist": "STEAKA feat.山田じぇみ子",
     "catcode": "オンゲキ＆CHUNITHM",
-    "date": "NEW",
     "dx_lev_bas": "3",
     "dx_lev_adv": "6",
     "dx_lev_exp": "11",
@@ -21338,7 +21367,6 @@
   {
     "artist": "K-forest vs. Reku Mochizuki",
     "catcode": "オンゲキ＆CHUNITHM",
-    "date": "NEW",
     "dx_lev_bas": "4",
     "dx_lev_adv": "8",
     "dx_lev_exp": "11+",
@@ -21354,7 +21382,6 @@
   {
     "artist": "DJ Raisei vs. Setca. feat.nayuta",
     "catcode": "オンゲキ＆CHUNITHM",
-    "date": "NEW",
     "dx_lev_bas": "5",
     "dx_lev_adv": "8+",
     "dx_lev_exp": "12",
@@ -21370,7 +21397,6 @@
   {
     "artist": "森羅万象",
     "catcode": "オンゲキ＆CHUNITHM",
-    "date": "NEW",
     "dx_lev_bas": "4",
     "dx_lev_adv": "7",
     "dx_lev_exp": "11+",
@@ -21795,6 +21821,22 @@
     "version": "27007"
   },
   {
+    "artist": "Capchii",
+    "catcode": "niconico＆ボーカロイド",
+    "date": "NEW",
+    "dx_lev_bas": "6",
+    "dx_lev_adv": "8",
+    "dx_lev_exp": "12",
+    "dx_lev_mas": "13+",
+    "dx_lev_remas": "14+",
+    "image_url": "aa800376387ce910.png",
+    "release": "261225",
+    "sort": "129",
+    "title": "What's up? Pop!",
+    "title_kana": "WHATSUPPOP",
+    "version": "27009"
+  },
+  {
     "artist": "Q;indivi [cover]",
     "catcode": "宴会場",
     "lev_utage": "12?",
@@ -22014,6 +22056,19 @@
     "title": "[宴]Oshama Scramble! (Cranky Remix)",
     "title_kana": "OSHAMASCRAMBLECRANKYREMIX",
     "version": "24505"
+  },
+  {
+    "artist": "SEGA Sound Unit [H.]",
+    "catcode": "宴会場",
+    "lev_utage": "13?",
+    "kanji": "蛸",
+    "comment": "シングル（でも楽しく遊べる）ヘル",
+    "image_url": "5c0567c39670fbf4.png",
+    "release": "261225",
+    "sort": "1608",
+    "title": "[蛸]ジングルベル",
+    "title_kana": "シンクルヘル",
+    "version": "27009"
   },
   {
     "artist": "佐野 信義「スペースハリアー」",
@@ -22347,6 +22402,19 @@
     "title": "[奏]悪戯センセーション",
     "title_kana": "イタスラセンセイシヨン",
     "version": "26509"
+  },
+  {
+    "artist": "TANO*C Sound Team",
+    "catcode": "宴会場",
+    "lev_utage": "14?",
+    "kanji": "蔵",
+    "comment": "DRAFT NO.1",
+    "image_url": "7aa3724d12b8a82d.png",
+    "release": "261225",
+    "sort": "1607",
+    "title": "[蔵]BATTLE NO.1",
+    "title_kana": "BATTLENO1",
+    "version": "27009"
   },
   {
     "artist": "奏音",
