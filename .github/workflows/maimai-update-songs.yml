@@ -41,10 +41,23 @@ jobs:
           git config --global user.email "noreply@github.com"
           git config --global user.name "GitHub Actions"
 
-      - name: Ensure clean state on main
+      - name: Determine base branch
+        id: base_branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git checkout main
-          git pull origin main
+          git fetch origin
+          EXISTING_BRANCH=$(gh pr list --state open --base main --json headRefName,isCrossRepository --jq '.[] | select(.isCrossRepository == false) | .headRefName' | grep -E '^maimai/update-[0-9]{8}$' | sort | tail -n 1 || true)
+          if [ -n "$EXISTING_BRANCH" ]; then
+            echo "Found existing open update PR branch: $EXISTING_BRANCH"
+            git checkout "$EXISTING_BRANCH"
+            git pull origin "$EXISTING_BRANCH"
+            echo "existing_branch=$EXISTING_BRANCH" >> "$GITHUB_OUTPUT"
+          else
+            git checkout main
+            git pull origin main
+            echo "existing_branch=" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Run main script and capture output
         run: |
@@ -62,19 +75,16 @@ jobs:
             if [ -z "$DATESTAMP" ] || [ "$DATESTAMP" = "null" ]; then
               DATESTAMP=$(date '+%Y%m%d')
             fi
-            BRANCH_NAME="maimai/update-$DATESTAMP"
             echo "datestamp=$DATESTAMP" >> "$GITHUB_OUTPUT"
-            echo "branch_name=$BRANCH_NAME" >> "$GITHUB_OUTPUT"
 
-            # Create or switch to branch while carrying working tree changes
-            git fetch origin
-            if git show-ref --quiet "refs/remotes/origin/$BRANCH_NAME"; then
-              git reset --hard HEAD
-              git clean -fd
-              git switch "$BRANCH_NAME"
-              git pull origin "$BRANCH_NAME"
+            EXISTING_BRANCH="${{ steps.base_branch.outputs.existing_branch }}"
+            if [ -n "$EXISTING_BRANCH" ]; then
+              BRANCH_NAME="$EXISTING_BRANCH"
+              echo "branch_name=$BRANCH_NAME" >> "$GITHUB_OUTPUT"
             else
-              git checkout -b "$BRANCH_NAME"
+              BRANCH_NAME="maimai/update-$DATESTAMP"
+              echo "branch_name=$BRANCH_NAME" >> "$GITHUB_OUTPUT"
+              git checkout -B "$BRANCH_NAME"
             fi
           fi
 
